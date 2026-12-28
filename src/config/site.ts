@@ -21,7 +21,7 @@ export const SITE_DESCRIPTION =
 // structured data (BaseLayout). Confirmed by Printable Dreams.
 export const NONPROFIT_STATUS = "Printable Dreams is a registered 501(c)(3) nonprofit organization.";
 
-export const CONTACT_EMAIL = "kumariaaatharv@gmail.com";
+export const CONTACT_EMAIL = "printabledreamsusa@gmail.com";
 
 /**
  * The founder's name, as introduced in the founder speech — used in the
@@ -78,7 +78,7 @@ export interface NavLink {
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
-  { label: "Our Story in Motion", href: "/our-story-in-motion/" },
+  { label: "Our Story", href: "/our-story-in-motion/" },
   { label: "Projects", href: "/projects/" },
   { label: "Partners", href: "/partners/" },
   { label: "Blog", href: "/blog/" },
