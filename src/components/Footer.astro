@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE, TAGLINE, NONPROFIT_STATUS, CONTACT_EMAIL, NAV_LINKS, SOCIAL_LINKS } from "../config/site";
+import { SITE_TITLE, TAGLINE, NONPROFIT_STATUS, CONTACT_EMAIL, NAV_LINKS, SOCIAL_LINKS, SERVICE_REQUEST_FORM_URL } from "../config/site";
 
 const year = new Date().getFullYear();
 ---
@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
         <p class="text-sm font-semibold text-slate-900">Take Action</p>
         <ul class="mt-2 flex flex-col gap-2 text-sm">
           <li>
-            <a href="/request-a-print/" class="link-sweep text-slate-600 hover:text-brand-700">Request a Print</a>
+            <a href={SERVICE_REQUEST_FORM_URL} class="link-sweep text-slate-600 hover:text-brand-700">Request a Print</a>
           </li>
           <li>
             <a href="/contact/" class="link-sweep text-slate-600 hover:text-brand-700">Contact</a>

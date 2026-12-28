@@ -38,8 +38,8 @@ export const FOUNDER_NAME = "Atharv Kumaria";
  * components that render a "Request Services" button check this value and
  * show a disabled "coming soon" state instead of a fake or broken link.
  */
-export const SERVICE_REQUEST_FORM_URL: string | null =
-  "https://docs.google.com/forms/d/e/1FAIpQLSczgQDpnlUzg-by4bg3k-OQIpNIl9gFc0JdAqtmtXGCJLQaOQ/viewform?usp=dialog";
+export const SERVICE_REQUEST_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSc4kBsoZtOn_sAwqznYAP42088EKicM6siYo0Fw9BvpZlLr6g/viewform";
 
 /**
  * Link to the real donation mechanism (payment processor page, e.g. a

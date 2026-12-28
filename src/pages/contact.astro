@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Button from "../components/Button.astro";
-import { CONTACT_EMAIL } from "../config/site";
+import { CONTACT_EMAIL, SERVICE_REQUEST_FORM_URL } from "../config/site";
 ---
 
 <BaseLayout title="Contact" description="Contact Printable Dreams by email.">
@@ -34,7 +34,7 @@ import { CONTACT_EMAIL } from "../config/site";
           needed.
         </p>
         <div class="mt-4">
-          <Button href="/request-a-print/" label="Request a Print" variant="primary" />
+          <Button href={SERVICE_REQUEST_FORM_URL} label="Request a Print" variant="primary" />
         </div>
       </div>
     </div>

@@ -15,7 +15,7 @@
 // The mobile menu (both auth states) uses a native <details>/<summary>
 // element instead of a JS-driven hamburger menu — keyboard support and
 // click-outside-to-close for free, zero additional JavaScript.
-import { SITE_TITLE, NAV_LINKS } from "../config/site";
+import { SITE_TITLE, NAV_LINKS, SERVICE_REQUEST_FORM_URL } from "../config/site";
 import Button from "./Button.astro";
 
 const currentPath = Astro.url.pathname;
@@ -69,7 +69,7 @@ const currentPath = Astro.url.pathname;
         </div>
       </details>
 
-      <Button href="/request-a-print/" label="Request a Print" variant="primary" />
+      <Button href={SERVICE_REQUEST_FORM_URL} label="Request a Print" variant="primary" />
     </div>
 
     <details class="relative xl:hidden">
@@ -110,7 +110,7 @@ const currentPath = Astro.url.pathname;
         </div>
 
         <div class="mt-3 border-t border-slate-200 pt-3">
-          <Button href="/request-a-print/" label="Request a Print" variant="primary" class="w-full" />
+          <Button href={SERVICE_REQUEST_FORM_URL} label="Request a Print" variant="primary" class="w-full" />
         </div>
       </div>
     </details>

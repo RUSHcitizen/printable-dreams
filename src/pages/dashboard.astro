@@ -1,6 +1,7 @@
 ---
 export const prerender = false;
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { SERVICE_REQUEST_FORM_URL } from "../config/site";
 import Section from "../components/Section.astro";
 import Button from "../components/Button.astro";
 import MemberNav from "../components/MemberNav.astro";
@@ -49,7 +50,7 @@ const statusStyles: Record<string, string> = {
   <Section background="white">
     <h2 class="font-display text-2xl font-semibold text-slate-900">Quick actions</h2>
     <div class="mt-6 flex flex-wrap gap-3">
-      <Button href="/request-a-print/" label="Request a Print" variant="primary" />
+      <Button href={SERVICE_REQUEST_FORM_URL} label="Request a Print" variant="primary" />
       <Button href="/partners/" label="Partner With Us" variant="secondary" />
       <Button href="/groups" label="Browse Groups" variant="secondary" />
       <Button href="/profile" label="Edit Profile" variant="secondary" />

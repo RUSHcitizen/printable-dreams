@@ -7,7 +7,7 @@ import SubmitButton from "../components/SubmitButton.astro";
 import { actions } from "astro:actions";
 import { getAuth } from "../lib/auth";
 import { signupConfigured } from "../lib/supabase";
-import { CONTACT_EMAIL } from "../config/site";
+import { CONTACT_EMAIL, SERVICE_REQUEST_FORM_URL } from "../config/site";
 
 const accountsAvailable = signupConfigured();
 if (accountsAvailable && (await getAuth(Astro)).user) {
@@ -28,7 +28,7 @@ if (result && !result.error && !result.data.confirmEmail) {
     </p>
     <p class="mt-2 max-w-prose text-sm text-slate-600">
       An account isn't needed to request a print — see
-      <a href="/request-a-print/" class="font-semibold text-brand-700 underline hover:text-brand-800">
+      <a href={SERVICE_REQUEST_FORM_URL} class="font-semibold text-brand-700 underline hover:text-brand-800">
         Request a Print
       </a>
       instead.
