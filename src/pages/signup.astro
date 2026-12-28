@@ -6,9 +6,11 @@ import FormField from "../components/FormField.astro";
 import SubmitButton from "../components/SubmitButton.astro";
 import { actions } from "astro:actions";
 import { getAuth } from "../lib/auth";
+import { signupConfigured } from "../lib/supabase";
+import { CONTACT_EMAIL } from "../config/site";
 
-const { user } = await getAuth(Astro);
-if (user) {
+const accountsAvailable = signupConfigured();
+if (accountsAvailable && (await getAuth(Astro)).user) {
   return Astro.redirect("/dashboard");
 }
 
@@ -49,6 +51,7 @@ if (result && !result.error && !result.data.confirmEmail) {
           </p>
         )
       }
+      {accountsAvailable ? <>
       <form method="POST" action={actions.signUp} class="space-y-4">
         <FormField label="Display name" name="displayName" autocomplete="nickname" />
         <FormField label="Email" name="email" type="email" autocomplete="email" />
@@ -65,6 +68,10 @@ if (result && !result.error && !result.data.confirmEmail) {
         Already have an account?
         <a href="/signin" class="font-semibold text-brand-700 underline hover:text-brand-800">Sign in</a>
       </p>
+      </> : <div>
+        <p class="text-slate-700">Online registration is currently unavailable. Email us to join as a volunteer, printer, or partner.</p>
+        <a href={`mailto:${CONTACT_EMAIL}?subject=Join%20Printable%20Dreams`} class="mt-4 inline-block font-semibold text-brand-700 underline">{CONTACT_EMAIL}</a>
+      </div>}
     </div>
   </Section>
 </BaseLayout>

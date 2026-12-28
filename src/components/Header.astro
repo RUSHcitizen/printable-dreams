@@ -22,13 +22,13 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
-  <div class="container-page flex items-center justify-between gap-4 py-4">
+  <div class="container-page header-inner flex items-center justify-between gap-4 py-4 xl:whitespace-nowrap">
     <a href="/" class="font-display text-xl font-semibold tracking-tight text-slate-900">
       {SITE_TITLE}
     </a>
 
     <nav aria-label="Primary" class="hidden xl:block">
-      <ul class="flex items-center gap-6">
+      <ul class="flex items-center gap-4">
         {
           NAV_LINKS.map((link) => {
             const isCurrent = currentPath === link.href;
@@ -116,6 +116,12 @@ const currentPath = Astro.url.pathname;
     </details>
   </div>
 </header>
+
+<style>
+  @media (min-width: 80rem) {
+    .header-inner { max-width: 80rem; }
+  }
+</style>
 
 <script is:inline>
   (function () {

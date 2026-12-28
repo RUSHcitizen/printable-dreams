@@ -10,12 +10,24 @@
 // user on every query. See README "Architecture".
 import { createServerClient, parseCookieHeader } from "@supabase/ssr";
 import type { AstroCookies } from "astro";
+import { getSecret } from "astro:env/server";
 
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-const supabasePublishableKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+function publicSettings() {
+  return {
+    url: import.meta.env.PUBLIC_SUPABASE_URL || getSecret("PUBLIC_SUPABASE_URL"),
+    key: import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY || getSecret("PUBLIC_SUPABASE_PUBLISHABLE_KEY"),
+  };
+}
+
+export function signupConfigured() {
+  const { url, key } = publicSettings();
+  return Boolean(url && key);
+}
 
 export function createClient({ request, cookies }: { request: Request; cookies: AstroCookies }) {
-  return createServerClient(supabaseUrl, supabasePublishableKey, {
+  const { url, key } = publicSettings();
+  if (!url || !key) throw new Error("Member account settings are missing.");
+  return createServerClient(url, key, {
     cookies: {
       getAll() {
         return parseCookieHeader(request.headers.get("Cookie") ?? "");
